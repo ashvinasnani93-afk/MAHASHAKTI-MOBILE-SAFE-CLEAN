@@ -1,0 +1,58 @@
+diff --git a/model.patch b/model.patch
+index 03ba234..e69de29 100644
+--- a/model.patch
++++ b/model.patch
+@@ -1,53 +0,0 @@
+-diff --git a/backend_patches/v2/README.md b/backend_patches/v2/README.md
+-index 78042ca..ff92b39 100644
+---- a/backend_patches/v2/README.md
+-+++ b/backend_patches/v2/README.md
+-@@ -1,4 +1,4 @@
+--# Mahashakti Market Pro - Backend Patches v2
+-+# Mahashakti Market Pro - Backend Patches v2 (FINAL)
+- 
+- ## 📋 Corrections Applied
+- 
+-@@ -11,19 +11,35 @@
+- ### 2. Strike Intelligence (`2_strike-intelligence.patch.js`)
+- - ✅ Uses **internal service calls** (no HTTP self-calls)
+- - ✅ Integrates with existing `optionChain.service`
+--- ✅ Enhanced explosion detection algorithm:
+--  - Volume spike vs historical comparison
+--  - OI buildup + price breakout alignment
+--  - Underlying trend confirmation
+--  - Premium compression filter
+--  - Time-to-expiry (gamma) factor
+--  - Moneyness sweet spot detection
+-+- ✅ Enhanced explosion detection algorithm
+- 
+- ### 3. Exit Engine (`3_exit-engine.patch.js`)
+- - ✅ Pure computation (no external calls)
+- - ✅ Comprehensive exit recommendations
+- - ✅ SL trailing and partial booking logic
+- 
+-+### 4. Strike Explosion Engine (`4_strike-explosion-engine.patch.js`) **NEW**
+-+- ✅ Volume spike vs 3 candle avg (20 pts max)
+-+- ✅ OI buildup % > threshold (20 pts max)
+-+- ✅ Premium compression under ₹50 (25 pts max)
+-+- ✅ ATM proximity factor (15 pts max)
+-+- ✅ Expiry gamma boost T-2 days (15 pts max)
+-+- ✅ IV expansion bonus (5 pts)
+-+
+-+**Output Format:**
+-+```javascript
+-+{
+-+  explosionScore: 0-100,
+-+  isExplosive: boolean,
+-+  explosionType: "Gamma" | "ShortCover" | "Breakout" | "NONE",
+-+  confidenceTag: "HIGH" | "MEDIUM" | "LOW",
+-+  factors: [...],
+-+  daysToExpiry: number,
+-+  volumeMultiple: number | null,
+-+  oiChangePct: number
+-+}
+-+```
+-+
+- ---
+- 
+- ## 📊 Impact Analysis Summary
